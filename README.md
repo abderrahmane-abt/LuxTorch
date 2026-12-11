@@ -1,99 +1,104 @@
-# LuxTorch 💡🔦
+<div align="center">
+  <img src="./assets/logo.png" alt="LuxTorch Logo" width="112" />
+  <h1>LuxTorch</h1>
+  <p><strong>Smart Ambient-Light Android Flashlight with Proximity Pocket Protection</strong></p>
 
-**A smart flashlight that automatically turns on in the dark, using your phone's ambient light sensor.**
+  <p>
+    <strong>English</strong> ·
+    <a href="./README.ar.md">العربية</a>
+  </p>
 
-LuxTorch is a modern Android utility that transforms the standard flashlight into an intelligent tool. By leveraging the same sensor your phone uses for auto-brightness, this app can automatically illuminate your surroundings the moment you enter a dark room, providing a seamless "set it and forget it" experience.
+  <p>
+    <img src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+    <img src="https://img.shields.io/badge/Java_11-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 11" />
+    <img src="https://img.shields.io/badge/Android_Sensor_API-0F172A?style=for-the-badge" alt="Android Sensor API" />
+    <img src="https://img.shields.io/badge/Min_SDK_28-1E293B?style=for-the-badge" alt="Min SDK 28" />
+  </p>
+</div>
+
+---
+
+## Screenshots
 
 <p align="center">
-  <img src="https://github.com/Moorix101/LuxTorch/blob/main/assets/1.jpeg" width="150" />
-  <img src="https://github.com/Moorix101/LuxTorch/blob/main/assets/2.jpeg" width="150" />
-  <img src="https://github.com/Moorix101/LuxTorch/blob/main/assets/3.jpeg" width="150" />
+  <img src="./assets/1.jpeg" width="170" alt="LuxTorch Screenshot 1" />
+  <img src="./assets/2.jpeg" width="170" alt="LuxTorch Screenshot 2" />
+  <img src="./assets/3.jpeg" width="170" alt="LuxTorch Screenshot 3" />
 </p>
 
+---
 
+## Overview
+
+**LuxTorch** is an intelligent Android flashlight utility driven by hardware sensors. Using the device's ambient light sensor (`Sensor.TYPE_LIGHT`), it monitors surrounding illumination in real time (measured in **lux**) and automatically switches the LED torch on when darkness falls below your chosen threshold — while pairing with the proximity sensor (`Sensor.TYPE_PROXIMITY`) to keep the flash off inside pockets or bags.
 
 ---
 
-## 📖 Table of Contents
+## Key Features
 
-- [About The Project](#about-the-project-)
-- [Key Features](#-key-features)
-- [How It Works](#-how-it-works)
-- [Getting Started](#-getting-started)
-- [How to Use the App](#-how-to-use-the-app)
-- [Technical Details](#-technical-details)
-- [License](#-license)
-
----
-
-## About The Project 🌟
-
-The goal of LuxTorch was to create a flashlight app that thinks for itself. Instead of fumbling for a button in the dark, the app anticipates your needs. It uses the device's built-in ambient light sensor (`Sensor.TYPE_LIGHT`) to measure the surrounding brightness level (in **lux**, which inspired the name) and activates the torch automatically when the light drops below a threshold you define.
-
-To make it even smarter, it also uses the proximity sensor to prevent the flash from turning on in your pocket or when the phone is face-down, saving battery and preventing accidental activation.
+- **Smart Auto Mode:** Automatically activates or turns off the LED flashlight based on live ambient light readings.
+- **Adjustable Lux Threshold:** Real-time sensitivity slider to configure exact darkness activation levels.
+- **Pocket-Safe Proximity Guard:** Detects when the screen is covered or inside a pocket/bag to prevent accidental illumination and battery drain.
+- **Manual Override:** One-tap manual flashlight toggle when Auto Mode is switched off.
+- **Live Lux Meter:** Displays real-time ambient light measurements directly on the dashboard.
+- **Glassmorphism UI:** Clean card-based interface with smooth visual feedback.
+- **Battery-Aware Lifecycle:** Properly registers sensor listeners in `onResume()` and unregisters them in `onPause()`.
 
 ---
 
-## ✨ Key Features
+## How It Works
 
-- **🤖 Smart Auto Mode:** The core feature. Automatically toggles the flashlight based on real-time ambient light levels.
-- **🎚️ Adjustable Sensitivity:** A simple slider allows you to define exactly *how dark* it needs to be for the light to activate, giving you full control.
-- **👜 Pocket-Safe:** Intelligently uses the proximity sensor to disable the flash when the phone is covered, in a bag, or in your pocket.
-- **👆 Manual Override:** Works perfectly as a powerful, standard flashlight with a single tap when Auto Mode is disabled.
-- **📊 Live Light Meter:** A dashboard card shows the current ambient light reading in lux, so you can see exactly what the sensor sees.
-- **🎨 Modern Glass UI:** A beautiful and intuitive interface designed with a "glassmorphism" aesthetic, featuring clean cards and smooth animations.
-- **🔋 Battery-Aware:** Carefully manages sensor listeners, unregistering them whenever the app is paused or closed to ensure minimal battery consumption.
+1. **Ambient Light Monitoring:** Streams continuous lux readings from `Sensor.TYPE_LIGHT`.
+2. **Proximity Check:** Reads `Sensor.TYPE_PROXIMITY` to verify the device is uncovered (`!isNear`).
+3. **Torch Evaluation:** In Auto Mode, if `currentLux < luxThreshold` and `!isNear`, `CameraManager.setTorchMode()` enables the LED flash; otherwise it switches it off immediately.
 
 ---
 
-## 🔧 How It Works
+## Getting Started
 
-LuxTorch operates by listening to two key hardware sensors on your device:
+### Install from Releases
+1. Download the latest APK from [Releases](https://github.com/abderrahmane-abt/LuxTorch/releases).
+2. Install on your Android device (Android 9.0 / API 28+).
+3. Grant **Camera Permission** when prompted (required for LED flash control).
 
-1.  **Light Sensor:** The app gets a continuous stream of data from the `Sensor.TYPE_LIGHT`, measuring the ambient light in lux.
-2.  **Proximity Sensor:** It simultaneously monitors the `Sensor.TYPE_PROXIMITY` to determine if the phone's screen is covered.
-3.  **Logic Execution:** In Auto Mode, the app's main logic constantly checks two conditions:
-    - Is `currentLux` less than the `luxThreshold` set by the user?
-    - Is the phone *not* covered (i.e., `isNear` is false)?
-4.  **Flash Control:** If both conditions are true, it uses the `CameraManager` API to turn the torch on. If either condition becomes false, it turns the torch off. This check is re-evaluated every time a sensor value changes or when the user adjusts the sensitivity slider.
-
----
-
-## 🚀 Getting Started
-
-Setting up the app is quick and easy.
-
-1.  Download the latest APK from the [Releases](https://github.com/Moorix101/LuxTorch/releases) page.
-2.  Install the APK on your Android device.
-3.  On first launch, grant the **Camera Permission** when prompted. This is required for the app to control the camera's LED flash.
-
-That's it! The app is ready to use.
+### Build from Source
+```bash
+git clone https://github.com/abderrahmane-abt/LuxTorch.git
+cd LuxTorch
+./gradlew assembleDebug
+```
 
 ---
 
-## 📱 How to Use the App
+## Project Structure
 
-1.  **Manual Flash:** With "Auto Mode" off, simply tap the large power icon in the center to turn the flashlight on or off.
-2.  **Auto Mode:** Flip the **Auto Mode** switch to enable the smart functionality. The manual button will be disabled, and the app will take over.
-3.  **Adjust Sensitivity:** While in Auto Mode, move the **Sensitivity** slider to change the light threshold. The app will react instantly to the new setting.
-    -   **Lower value** (more "Sensitive"): Requires near-total darkness to activate.
-    -   **Higher value** (more "Tolerant"): Will activate in dimly lit rooms.
-
----
-
-## 🛠️ Technical Details
-
--   **Language:** **Java**
--   **Architecture:** Single-Activity (`MainActivity`) that implements the `SensorEventListener` interface.
--   **Core APIs:**
-    -   `SensorManager` to listen for `Sensor.TYPE_LIGHT` and `Sensor.TYPE_PROXIMITY`.
-    -   `CameraManager` to control the torch mode (`setTorchMode`).
--   **UI Components:** Built with standard Android XML layouts, using `RelativeLayout`, `LinearLayout`, `Switch`, `SeekBar`, `ProgressBar`, and custom drawable shapes for the glass card effect.
--   **Permissions:** Requires `android.permission.CAMERA` to access the flash.
--   **Lifecycle Management:** Sensor listeners are correctly registered in `onResume()` and unregistered in `onPause()` to ensure battery efficiency and prevent leaks.
+```text
+LuxTorch/
+├── app/
+│   ├── build.gradle.kts
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── ic_launcher-playstore.png
+│       ├── java/com/moorixlabs/luxtorch/
+│       │   └── MainActivity.java       # SensorEventListener, lux logic & CameraManager torch control
+│       └── res/                        # XML layouts, glass card drawables & themes
+├── assets/                             # Logo and screenshots
+├── build.gradle.kts
+├── settings.gradle.kts
+└── LICENSE
+```
 
 ---
 
-## 📄 License
+## Technical Details
 
-Distributed under the MIT License. See `LICENSE` for more information.
+- **Language & SDK:** Java 11 · `minSdk 28` · `compileSdk / targetSdk 36`
+- **Architecture:** Single-Activity (`MainActivity`) implementing `SensorEventListener`
+- **Core APIs:** `SensorManager` (`TYPE_LIGHT`, `TYPE_PROXIMITY`), `CameraManager.setTorchMode`
+- **Permissions:** `android.permission.CAMERA`
+
+---
+
+## License
+
+Distributed under the **MIT License** — see [`LICENSE`](./LICENSE).
